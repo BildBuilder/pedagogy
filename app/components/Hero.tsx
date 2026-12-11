@@ -56,6 +56,10 @@ export default function Hero() {
           <motion.img
             src="/hero-image.png"
             alt="Schreibtisch mit pädagogischer Fachliteratur"
+            width={1536}
+            height={1024}
+            fetchPriority="high"
+            decoding="async"
             className="h-full w-full object-cover object-center"
             initial={{ scale: 1.12, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}

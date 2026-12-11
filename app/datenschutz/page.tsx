@@ -1,18 +1,24 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import LegalPageLayout from "../components/LegalPageLayout";
+import JsonLd from "../components/JsonLd";
+import { getLegalPageJsonLd } from "../lib/seo";
+
+const DESCRIPTION =
+  "Datenschutzerklärung und Informationen zur Verarbeitung personenbezogener Daten bei Didaktiker – Helene Kleinfeld";
 
 export const metadata: Metadata = {
   title: "Datenschutzerklärung",
-  description:
-    "Datenschutzerklärung und Informationen zur Verarbeitung personenbezogener Daten bei Didaktiker – Helene Kleinfeld",
+  description: DESCRIPTION,
   alternates: {
     canonical: "/datenschutz",
+    languages: {
+      "de-DE": "/datenschutz",
+    },
   },
   openGraph: {
     title: "Datenschutzerklärung – Didaktiker",
-    description:
-      "Datenschutzerklärung und Informationen zur Verarbeitung personenbezogener Daten bei Didaktiker – Helene Kleinfeld",
+    description: DESCRIPTION,
     url: "/datenschutz",
   },
 };
@@ -204,7 +210,16 @@ const SECTIONS: PrivacySection[] = [
 
 export default function DatenschutzPage() {
   return (
-    <LegalPageLayout title="Datenschutzerklärung">
+    <>
+      <JsonLd
+        data={getLegalPageJsonLd({
+          path: "/datenschutz",
+          title: "Datenschutzerklärung",
+          description: DESCRIPTION,
+          dateModified: "2026-09-01",
+        })}
+      />
+      <LegalPageLayout title="Datenschutzerklärung">
       {SECTIONS.map((section) => (
         <section
           key={section.title}
@@ -219,5 +234,6 @@ export default function DatenschutzPage() {
         </section>
       ))}
     </LegalPageLayout>
+    </>
   );
 }

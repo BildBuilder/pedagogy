@@ -3,6 +3,7 @@ import { Geist } from "next/font/google";
 import { Cormorant_Garamond, Caveat } from "next/font/google";
 import "./globals.css";
 import ClientProviders from "./components/ClientProviders";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "./lib/seo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,11 +23,6 @@ const caveat = Caveat({
   weight: ["400", "500"],
 });
 
-const SITE_URL = "https://www.didaktiker.info";
-const SITE_TITLE = "Didaktiker – Bildung, Pädagogik & Kreatives | Helene Kleinfeld";
-const SITE_DESCRIPTION =
-  "Pädagogisches Coaching, praxisnahe Workshops, Konzeptarbeit und Kita-Ausstattung von Helene Kleinfeld – fundierte Didaktik für nachhaltige Entwicklung.";
-
 export const viewport: Viewport = {
   themeColor: "#044745",
 };
@@ -38,30 +34,46 @@ export const metadata: Metadata = {
     template: "%s – Didaktiker",
   },
   description: SITE_DESCRIPTION,
+  applicationName: "Didaktiker",
+  category: "Education",
+  referrer: "origin-when-cross-origin",
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
   keywords: [
     "Didaktik",
     "Pädagogik",
     "Coaching für Pädagogen",
+    "Einzelcoaching Pädagogik",
     "Workshops Pädagogik",
     "Kita-Ausstattung",
     "Konzeptarbeit",
     "Medienwissenschaft",
     "Erwachsenenbildung",
+    "Nachhaltigkeit Pädagogik",
+    "Partizipation im Alltag",
+    "Offene Arbeit",
     "Helene Kleinfeld",
     "Offene Werkstatt",
     "Massen",
+    "Brandenburg",
   ],
   authors: [{ name: "Helene Kleinfeld", url: SITE_URL }],
   creator: "Helene Kleinfeld",
-  publisher: "Didaktiker – Helene Kleinfeld",
+  publisher: SITE_NAME,
   alternates: {
     canonical: "/",
+    languages: {
+      "de-DE": "/",
+    },
   },
   openGraph: {
     type: "website",
     locale: "de_DE",
     url: SITE_URL,
-    siteName: "Didaktiker – Helene Kleinfeld",
+    siteName: SITE_NAME,
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     images: [
@@ -70,6 +82,18 @@ export const metadata: Metadata = {
         width: 1536,
         height: 1024,
         alt: "Didaktiker – Bildung, Pädagogik & Kreatives von Helene Kleinfeld",
+      },
+      {
+        url: "/path-of-mastery.png",
+        width: 1536,
+        height: 1024,
+        alt: "Pädagogin bei der Arbeit – Lernen und Lehren",
+      },
+      {
+        url: "/learning.png",
+        width: 1663,
+        height: 946,
+        alt: "Bildung und Lernatmosphäre",
       },
     ],
   },

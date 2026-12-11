@@ -1,22 +1,37 @@
 ﻿import type { Metadata } from "next";
 import LegalPageLayout from "../components/LegalPageLayout";
+import JsonLd from "../components/JsonLd";
+import { getLegalPageJsonLd } from "../lib/seo";
+
+const DESCRIPTION = "Impressum und rechtliche Angaben zu Didaktiker – Helene Kleinfeld";
 
 export const metadata: Metadata = {
   title: "Impressum",
-  description: "Impressum und rechtliche Angaben zu Didaktiker – Helene Kleinfeld",
+  description: DESCRIPTION,
   alternates: {
     canonical: "/impressum",
+    languages: {
+      "de-DE": "/impressum",
+    },
   },
   openGraph: {
     title: "Impressum – Didaktiker",
-    description: "Impressum und rechtliche Angaben zu Didaktiker – Helene Kleinfeld",
+    description: DESCRIPTION,
     url: "/impressum",
   },
 };
 
 export default function ImpressumPage() {
   return (
-    <LegalPageLayout title="Impressum">
+    <>
+      <JsonLd
+        data={getLegalPageJsonLd({
+          path: "/impressum",
+          title: "Impressum",
+          description: DESCRIPTION,
+        })}
+      />
+      <LegalPageLayout title="Impressum">
       {/* Anbieter */}
       <div className="grid md:grid-cols-[200px_1fr] gap-x-16 gap-y-2 py-10 first:pt-0">
         <p className="text-[10px] text-[#044745]/40 tracking-[0.22em] uppercase font-semibold pt-1 shrink-0">
@@ -110,5 +125,6 @@ export default function ImpressumPage() {
         </p>
       </div>
     </LegalPageLayout>
+    </>
   );
 }
