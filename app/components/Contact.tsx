@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import Image from "next/image";
 import TransitionLink from "./TransitionLink";
 
 export default function Contact() {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, useEffect } from "react";
-import { motion, useInView, AnimatePresence } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -57,6 +57,7 @@ function ServiceItem({ service, index }: { service: Service; index: number }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
+  const panelId = `service-panel-${service.number}`;
 
   return (
     <motion.div
@@ -67,7 +68,10 @@ function ServiceItem({ service, index }: { service: Service; index: number }) {
       className="border-b border-[#044745]/10"
     >
       <button
+        type="button"
         onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        aria-controls={panelId}
         className="w-full flex items-center justify-between gap-5 py-6 text-left group hover:pl-2 transition-all duration-300"
       >
         <div className="flex items-center gap-5 flex-1 min-w-0">
@@ -77,48 +81,46 @@ function ServiceItem({ service, index }: { service: Service; index: number }) {
               {service.number}
             </motion.span>
           </span>
-          <span className="text-[#044745] group-hover:text-[#0a6b68] transition-colors duration-300 leading-snug"
+          <h3 className="text-[#044745] group-hover:text-[#0a6b68] transition-colors duration-300 leading-snug"
             style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontWeight: 500, fontSize: "clamp(1.05rem, 2.5vw, 1.4rem)" }}>
             {service.title}
-          </span>
+          </h3>
         </div>
 
         <motion.div animate={{ rotate: open ? 45 : 0 }} transition={{ duration: 0.28 }}
+          aria-hidden="true"
           className="ml-5 flex-shrink-0 w-7 h-7 rounded-full border border-[#044745]/18 flex items-center justify-center text-[#044745]/50 text-base leading-none group-hover:border-[#044745]/35 group-hover:text-[#044745]/80 transition-colors duration-300"
         >+</motion.div>
       </button>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.45, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="overflow-hidden"
-          >
-            <div className="pb-8 pl-0 sm:pl-10 max-w-3xl">
-              <div className="space-y-3">
-                {service.paragraphs.map((p, i) => (
-                  <p key={i} className="text-[#044745]/70 text-sm sm:text-base leading-relaxed">{p}</p>
-                ))}
-                {service.bulletTitle && (
-                  <>
-                    <p className="text-[#044745]/80 font-medium text-sm mt-4">{service.bulletTitle}</p>
-                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 pt-1">
-                      {service.bullets?.map((b, i) => (
-                        <li key={i} className="text-[#044745]/60 text-xs sm:text-sm flex items-start gap-2">
-                          <span className="text-[#C9A84C] mt-1 flex-shrink-0">–</span>{b}
-                        </li>
-                      ))}
-                    </ul>
-                  </>
-                )}
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <motion.div
+        id={panelId}
+        initial={false}
+        animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }}
+        transition={{ duration: 0.45, ease: [0.25, 0.46, 0.45, 0.94] }}
+        aria-hidden={!open}
+        className="overflow-hidden"
+      >
+        <div className="pb-8 pl-0 sm:pl-10 max-w-3xl">
+          <div className="space-y-3">
+            {service.paragraphs.map((p, i) => (
+              <p key={i} className="text-[#044745]/70 text-sm sm:text-base leading-relaxed">{p}</p>
+            ))}
+            {service.bulletTitle && (
+              <>
+                <p className="text-[#044745]/80 font-medium text-sm mt-4">{service.bulletTitle}</p>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 pt-1">
+                  {service.bullets?.map((b, i) => (
+                    <li key={i} className="text-[#044745]/60 text-xs sm:text-sm flex items-start gap-2">
+                      <span className="text-[#C9A84C] mt-1 flex-shrink-0">–</span>{b}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
+        </div>
+      </motion.div>
     </motion.div>
   );
 }

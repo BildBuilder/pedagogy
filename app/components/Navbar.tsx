@@ -34,26 +34,29 @@ export default function Navbar() {
             : "bg-transparent"
         }`}
       >
-        <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-[4.5rem] h-[80px] flex items-center justify-between">
+        <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-[4.5rem] h-[88px] flex items-center justify-between">
           {/* Logo */}
-          <TransitionLink href="/" className="flex items-center gap-2 group">
+          <TransitionLink href="/" className="flex items-center gap-3 group">
             <img
               src="/dd_logosvg.svg"
-              alt="didaktiker"
-              width={36}
-              height={36}
-              className="transition-opacity duration-300 group-hover:opacity-80"
+              alt="Didaktiker Logo"
+              width={50}
+              height={50}
+              className="w-11 h-11 sm:w-[50px] sm:h-[50px] transition-opacity duration-300 group-hover:opacity-80"
             />
-            <span style={{ fontFamily: "var(--font-cormorant, serif)" }} className="block text-lg font-medium tracking-wide text-[#044745]">
+            <span
+              style={{ fontFamily: "var(--font-cormorant, serif)" }}
+              className="block text-2xl sm:text-[1.75rem] font-semibold tracking-wide text-[#044745]"
+            >
               Didaktiker
             </span>
           </TransitionLink>
 
           {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-10">
+          <nav aria-label="Hauptnavigation" className="hidden md:flex items-center gap-10">
             <button
               onClick={() => scrollTo("kontakt")}
-              className="px-5 py-2 border text-sm rounded-full text-[#FCF7ED] transition-all duration-300 bg-[#044745] border-[#044745] cursor-pointer"
+              className="px-6 py-2.5 border text-sm font-medium rounded-full text-[#FCF7ED] transition-all duration-300 bg-[#044745] border-[#044745] hover:bg-[#0a6b68] cursor-pointer"
             >
               Kontaktiere mich
             </button>
@@ -96,7 +99,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.22 }}
-            className="fixed inset-x-0 top-[80px] z-40 bg-[#FCF7ED] border-b border-[#044745]/8 md:hidden"
+            className="fixed inset-x-0 top-[88px] z-40 bg-[#FCF7ED] border-b border-[#044745]/8 md:hidden"
           >
             <div className="flex flex-col px-5 py-6 gap-0">
               {NAV_SECTIONS.map((s, i) => (
@@ -106,7 +109,7 @@ export default function Navbar() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.04, duration: 0.25 }}
                   onClick={() => scrollTo(s.id)}
-                  className="text-left text-[#044745] text-base font-medium py-4 border-b border-[#044745]/8 last:border-b-0"
+                  className="text-left text-[#044745] text-lg font-medium py-4 border-b border-[#044745]/8 last:border-b-0"
                 >
                   {s.label}
                 </motion.button>
@@ -116,7 +119,7 @@ export default function Navbar() {
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.15 }}
                 onClick={() => scrollTo("kontakt")}
-                className="mt-5 py-3 bg-[#044745] text-[#FCF7ED] text-sm font-medium rounded-full"
+                className="mt-5 py-3.5 bg-[#044745] text-[#FCF7ED] text-base font-medium rounded-full"
               >
                 Kontaktiere mich
               </motion.button>
