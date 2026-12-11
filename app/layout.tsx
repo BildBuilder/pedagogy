@@ -91,6 +91,9 @@ export const metadata: Metadata = {
     },
   },
   manifest: "/manifest.webmanifest",
+  other: {
+    language: "de",
+  },
   icons: {
     icon: "/dd_logosvg.svg",
     shortcut: "/dd_logosvg.svg",
@@ -104,7 +107,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="de" className={`${geistSans.variable} ${cormorant.variable} ${caveat.variable} antialiased`}>
+    <html lang="de" translate="yes" className={`${geistSans.variable} ${cormorant.variable} ${caveat.variable} antialiased`}>
       <body className="min-h-screen flex flex-col">
         <ClientProviders>
           {children}

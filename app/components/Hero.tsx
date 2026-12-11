@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { Fragment, useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import TransitionLink from "./TransitionLink";
 
@@ -17,19 +17,19 @@ function WordReveal({
   return (
     <>
       {words.map((word, i) => (
-        <span
-          key={`${word}-${i}`}
-          className="inline-block overflow-hidden pb-[0.12em] mb-[-0.12em] mr-[0.2em] last:mr-0"
-        >
-          <motion.span
-            className={`inline-block ${className}`}
-            initial={{ y: "110%" }}
-            animate={{ y: "0%" }}
-            transition={{ duration: 0.95, delay: delay + i * 0.08, ease: [0.16, 1, 0.3, 1] }}
-          >
-            {word}
-          </motion.span>
-        </span>
+        <Fragment key={`${word}-${i}`}>
+          {i > 0 && " "}
+          <span className="inline-block overflow-hidden pb-[0.12em] mb-[-0.12em]">
+            <motion.span
+              className={`inline-block ${className}`}
+              initial={{ y: "110%" }}
+              animate={{ y: "0%" }}
+              transition={{ duration: 0.95, delay: delay + i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+            >
+              {word}
+            </motion.span>
+          </span>
+        </Fragment>
       ))}
     </>
   );
@@ -105,10 +105,10 @@ export default function Hero() {
             >
               <span className="block">
                 <WordReveal words={["Dein", "Partner"]} delay={0.35} className="text-[#0B4A42]" />
-              </span>
+              </span>{" "}
               <span className="block">
                 <WordReveal words={["für", "Bildung", "&"]} delay={0.5} className="text-[#C9A84C]" />
-              </span>
+              </span>{" "}
               <span className="block">
                 <WordReveal words={["Pädagogik"]} delay={0.68} className="text-[#0B4A42]" />
               </span>

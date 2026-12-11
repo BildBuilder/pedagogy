@@ -54,6 +54,8 @@ export default function LoadingScreen({ onComplete }: { onComplete: () => void }
   return (
     <div
       ref={containerRef}
+      aria-hidden="true"
+      translate="no"
       className="fixed inset-0 z-[9999] flex flex-col items-center justify-center gap-7 bg-[var(--cream)]"
     >
       {/* Open book — drawn line by line */}
